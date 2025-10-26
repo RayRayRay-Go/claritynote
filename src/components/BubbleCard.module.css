@@ -1,0 +1,43 @@
+.card {
+  background: #274C5E;
+  color: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+  position: relative;
+  transition: transform .2s ease, opacity .2s ease, height .2s ease;
+}
+.deleting { opacity: 0; transform: translateX(10px); }
+
+.body { cursor: pointer; }
+.text { white-space: pre-wrap; }
+.collapsed {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.expanded { max-height: none; }
+
+.meta { margin-top: 8px; opacity: .9; font-size: 12px; }
+.row { margin-top: 2px; }
+.label { color: #d1e5ee; margin-right: 6px; }
+
+.previewWrap { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.previewBlock { background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px; }
+.previewHeader { font-weight: 600; margin-bottom: 6px; }
+.previewText { white-space: pre-wrap; }
+.previewActions { margin-top: 8px; }
+.primaryBtn { background: #92C9E8; color: #0b2530; border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.primaryBtn:focus { outline: 2px solid #fff; outline-offset: 2px; }
+
+.footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.iconBtn { background: rgba(255,255,255,.12); color: #fff; border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.iconBtn:focus { outline: 2px solid #92C9E8; outline-offset: 2px; }
+
+.spinner {
+  width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+

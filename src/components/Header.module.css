@@ -1,0 +1,23 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.title {
+  font-weight: 700;
+}
+.actions { display: flex; gap: 8px; }
+.fullBtn {
+  background: transparent;
+  border: 1px solid rgba(0,0,0,.12);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.fullBtn:focus {
+  outline: 2px solid #92C9E8;
+  outline-offset: 2px;
+}
+

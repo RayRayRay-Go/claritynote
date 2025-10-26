@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClarityNote — Editor</title>
+    <link rel="stylesheet" href="/editor/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar" role="banner">
+        <div class="brand">ClarityNote — Editor</div>
+        <div class="toolbar" role="toolbar" aria-label="Editor toolbar">
+          <label for="write-topic" class="sr-only">Topic</label>
+          <input id="write-topic" class="picker" type="text" placeholder="Topic…" aria-label="Topic" />
+
+          <label for="mode-select" class="sr-only">Academic mode</label>
+          <select id="mode-select" class="picker" aria-label="Academic mode">
+            <option value="none">Mode: None</option>
+            <option value="essay">Essay</option>
+            <option value="research_paper">Research paper</option>
+            <option value="dissertation">Dissertation/Thesis</option>
+            <option value="lab_report">Lab report</option>
+            <option value="literature_review">Literature review</option>
+            <option value="research_proposal">Research proposal</option>
+            <option value="annotated_bibliography">Annotated bibliography</option>
+            <option value="case_study">Case study</option>
+            <option value="technical_report">Technical report</option>
+            <option value="book_report">Book report</option>
+            <option value="presentation">Presentation</option>
+          </select>
+          <div class="sep"></div>
+          <button id="btn-write" class="btn">Write</button>
+          <button id="btn-simplify" class="btn">ReWrite</button>
+          <button id="btn-summarize-points" class="btn">Summarize</button>
+          <button id="btn-align" class="btn" disabled>Align with Main</button>
+          <button id="btn-align-toggle" class="btn small hidden" type="button">Hide Suggestions</button>
+          <button id="btn-merge" class="btn" disabled>Merge Selected</button>
+          <button id="btn-record" class="btn" aria-pressed="false" aria-label="Record up to 60s">Rec</button>
+          <div class="sep"></div>
+          <label for="toolbar-target" class="sr-only">Translate target</label>
+          <select id="toolbar-target" class="picker" aria-label="Translate target">
+            <option value="en">English (en)</option>
+            <option value="es">Spanish (es)</option>
+            <option value="de">German (de)</option>
+          </select>
+          <button id="btn-translate" class="btn">Translate</button>
+          <button id="btn-export" class="btn">Export</button>
+          <span id="ai-status" class="status" aria-live="polite">AI: Done</span>
+        </div>
+      </header>
+
+      <main class="grid" role="main">
+        <aside id="left-notes" class="left" aria-label="Notes sidebar"></aside>
+        <section class="middle">
+          <div id="workspace-meta" class="meta"></div>
+          <div id="tabbar" class="tabbar" role="tablist" aria-label="Workspace views">
+            <button id="tab-main" class="tab active" role="tab" aria-selected="true" data-tab="main">Main</button>
+            <button id="tab-processor" class="tab" role="tab" aria-selected="false" data-tab="processor">Processor</button>
+            <button id="tab-merge" class="tab" role="tab" aria-selected="false" data-tab="merge">Merge</button>
+            <span id="tab-status" class="status" aria-live="polite"></span>
+          </div>
+          <div id="workspace" class="workspace" contenteditable="true" tabindex="0" aria-label="Workspace editor"></div>
+          <div id="align-suggestions" class="align-suggestions hidden" role="region" aria-label="Alignment suggestions"></div>
+          <div id="floating-actions" class="floating hidden" role="region" aria-label="Selection actions">
+            <button id="fa-add" class="btn small">Add to notes</button>
+            <button id="fa-simplify" class="btn small">ReWrite</button>
+            <button id="fa-translate" class="btn small">Translate</button>
+          </div>
+          <div id="preview" class="preview hidden" role="region" aria-live="polite"></div>
+        </section>
+        <aside id="right-ingest" class="right" aria-label="Ingest panel"></aside>
+      </main>
+    </div>
+
+    <div id="busybar" class="busy hidden" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span class="busy-text">In progress</span>
+    </div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/editor/app.js"></script>
+  </body>
+  </html>

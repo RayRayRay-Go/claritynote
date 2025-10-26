@@ -1,0 +1,21 @@
+.clarity-overlay-root {
+  all: initial;
+}
+.clarity-open-handle {
+  position: fixed;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2147483646; /* extremely high to sit above sites */
+  background: #274C5E;
+  color: #fff;
+  border: none;
+  border-radius: 12px 0 0 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+.clarity-open-handle:focus { outline: 2px solid #92C9E8; outline-offset: 2px; }
+

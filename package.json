@@ -1,0 +1,23 @@
+{
+  "name": "claritynote",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:content": "vite build --config vite.content.config.js",
+    "build:ext": "npm run build && npm run build:content",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.0",
+    "pdfjs-dist": "^5.4.296",
+    "vite": "^5.2.0",
+    "vite-plugin-static-copy": "^3.1.4"
+  }
+}

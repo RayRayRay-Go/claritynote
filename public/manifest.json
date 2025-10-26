@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ClarityNote",
+  "version": "1.0.0",
+  "description": "A note-taking extension with AI-powered summarization and translation.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "ClarityNote"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "bridge.js",
+        "editor/vendor/vosk/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+.addBtn {
+  position: fixed;
+  z-index: 2147483001;
+  background: #274C5E;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.2);
+  cursor: pointer;
+}
+.addBtn:focus {
+  outline: 2px solid #92C9E8;
+  outline-offset: 2px;
+}

@@ -1,0 +1,101 @@
+:root{ --bg:#0b2530; --panel:#0e2f3d; --ink:#E6F3FA; --muted:#92C9E8; --line:rgba(255,255,255,.15); --accent:#2ea3ff; }
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,37,48,.9);backdrop-filter:saturate(1.2) blur(6px);z-index:10}
+.brand{font-weight:700}
+.toolbar{display:flex;gap:8px;align-items:center}
+.toolbar .picker#write-topic{min-width:220px}
+.btn{background:#274C5E;color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.btn.small{padding:4px 8px;border-radius:6px}
+.btn:focus{outline:2px solid var(--muted);outline-offset:2px}
+.btn.rec-on{background:#b91c1c}
+.picker{background:#123747;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px}
+.sep{width:1px;height:24px;background:var(--line);margin:0 6px}
+.status{margin-left:8px;opacity:.9;font-size:12px}
+.grid{display:grid;grid-template-columns:320px 1fr 340px;gap:0;height:calc(100% - 52px)}
+@media (max-width:980px){ .grid{grid-template-columns:1fr;}.right{order:3}.left{order:1}.middle{order:2} }
+.left,.right{background:var(--panel);border-right:1px solid var(--line);padding:10px;overflow:auto}
+.left{overflow:hidden}
+.left .notes-root{display:flex;flex-direction:column;height:100%}
+.left .note-list{flex:1 1 auto;overflow:auto; /* push scrollbar to panel edge and leave gutter for content */
+  margin-right:-10px; /* cancel .left padding on the right so the track sits flush */
+  padding-right:14px; /* space between notes and scrollbar */
+  scrollbar-gutter: stable both-edges; /* modern browsers: reserve gutter */
+}
+.right{border-left:1px solid var(--line);border-right:none;height:100%;overflow:hidden;display:flex;flex-direction:column}
+.right > .ingest-root{display:flex;flex-direction:column;height:100%}
+.right .ingest-list{flex:1 1 auto;overflow:auto}
+.middle{padding:16px;height:100%;overflow:auto}
+.middle{position:relative}
+.tabbar{display:flex;align-items:center;gap:6px;margin:6px 0}
+.tabbar .tab{background:rgba(255,255,255,.06); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer}
+.tabbar .tab.active{background:#123747; border-color: rgba(255,255,255,.2)}
+.meta{opacity:.8;margin-bottom:8px;font-size:12px}
+.workspace{min-height:360px;background:#0f3442;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:normal}
+.workspace.tab-main{line-height:2.5}
+.workspace p{margin:0 0 1.5em 0}
+.floating{position:absolute;transform:translate(-50%, -100%);background:#0f3442;border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;gap:6px}
+.hidden{display:none}
+.preview{margin-top:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:10px}
+.align-suggestions{position:absolute; right:10px; top:70px; display:flex; flex-direction:column; gap:8px; max-width:28%; max-height:70%; overflow:auto;}
+.align-item{background:#0f3442;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:13px}
+.align-item .meta{opacity:.8;font-size:12px;margin-bottom:4px}
+.align-item .row{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.align-item.supports{outline:1px solid #22c55e}
+.align-item.contradicts{outline:1px solid #ef4444}
+.align-item.neutral{outline:1px solid #9ca3af}
+.note-list{display:flex;flex-direction:column;gap:10px}
+.note-card{background:#0f3442;border:1px solid var(--line);border-radius:10px;padding:10px}
+.note-actions{display:flex;gap:6px;margin-top:6px}
+.note-card .select-box{position:absolute; right:10px; top:10px}
+.note-card.selected{outline:2px solid var(--muted); box-shadow:0 0 0 2px rgba(146,201,232,.15) inset}
+.note-card{position:relative}
+.quick-capture{background:#0f3442;border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0 0 0}
+.quick-capture.sticky{position:sticky;bottom:0;z-index:1;}
+.quick-capture textarea{width:100%;min-height:80px;resize:vertical;background:#123747;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.quick-capture .row{display:flex;gap:6px;margin-top:6px;align-items:center;justify-content:flex-end}
+.muted{opacity:.8;font-size:12px;margin:2px 0 6px}
+.ingest{border:1px dashed var(--muted);border-radius:10px;padding:10px;text-align:center;margin-bottom:10px;background:rgba(146,201,232,.08)}
+.ingest-list{display:flex;flex-direction:column;gap:8px}
+.ingest{margin-top:10px}
+.ingest-row{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:6px;background:#0f3442}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#274C5E;color:#fff;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+.busy{position:fixed;top:6px;left:50%;transform:translateX(-50%);background:#0f3442;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 10px;display:flex;align-items:center;gap:8px;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.busy.hidden{display:none !important}
+.spinner{width:14px;height:14px;border:2px solid rgba(230,243,250,.35);border-top-color:var(--muted);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Compact, inbuilt dark scrollbars (Chrome/Edge/Safari) */
+.left .note-list::-webkit-scrollbar,
+.middle::-webkit-scrollbar,
+.right::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.left .note-list::-webkit-scrollbar-track,
+.middle::-webkit-scrollbar-track,
+.right::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.06); /* subtle dark track */
+  border-radius: 8px;
+}
+.left .note-list::-webkit-scrollbar-thumb,
+.middle::-webkit-scrollbar-thumb,
+.right::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.22); /* dark grey thumb */
+  border-radius: 8px;
+}
+.left .note-list::-webkit-scrollbar-thumb:hover,
+.middle::-webkit-scrollbar-thumb:hover,
+.right::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Firefox */
+.left .note-list,
+.middle,
+.right {
+  scrollbar-width: thin; /* compact */
+  scrollbar-color: rgba(255,255,255,0.22) rgba(255,255,255,0.06);
+}

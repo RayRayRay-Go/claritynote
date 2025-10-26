@@ -1,0 +1,12 @@
+.wrap { padding: 8px 12px; }
+.label { font-size: 12px; color: #374151; margin-right: 8px; }
+.select {
+  border: 1px solid rgba(0,0,0,.12);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.select:focus {
+  outline: 2px solid #92C9E8;
+  outline-offset: 2px;
+}
+
